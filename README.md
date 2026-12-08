@@ -239,6 +239,11 @@ the costing and the rules. One dependency: Flask.
 
     python3 -m unittest discover -s tests -v
 
+65 tests: the STL parser and mesh maths, the brief parser, the costing and
+the rules, the HTTP API, the front end contract, and a runtime test that
+executes the real front end script against a DOM stub in Node and renders a
+quote through it (skipped when Node is not installed).
+
 ## Privacy
 
 Everything happens on your machine. The model, the brief and the quote never
