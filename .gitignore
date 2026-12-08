@@ -7,3 +7,4 @@ venv/
 *.db
 .DS_Store
 *.egg-info/
+tests/fixture_quote.json
