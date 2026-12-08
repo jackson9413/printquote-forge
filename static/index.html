@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print Quote Forge - 3D print quoting and capacity workbench</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">PQ</span>
+    <div>
+      <h1>Print Quote Forge</h1>
+      <p>Local-first quoting workbench for 3D print jobs</p>
+    </div>
+  </div>
+  <div class="topmeta">
+    <span class="pill">No API keys</span>
+    <span class="pill">Runs on your machine</span>
+    <span class="pill">Standard library engine</span>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel inputpanel">
+    <div class="panel-head">
+      <h2>1. The job</h2>
+      <p class="hint">Load the model and paste the brief. Add a <code>[Meta]</code>,
+        <code>[Machine]</code>, <code>[Costs]</code> and <code>[Part]</code> block so the
+        quote uses your rates. The brief is a list of <code>Key | Value</code> lines.</p>
+    </div>
+
+    <label class="field">
+      <span>Model (STL, optional)</span>
+      <input id="stl" type="file" accept=".stl">
+    </label>
+    <p id="modelInfo" class="hint">No model loaded. The quote will use the dimensions in the [Part] block.</p>
+
+    <textarea id="brief" spellcheck="false" placeholder="[Meta]
+Job name | L bracket 80mm
+Customer | Northline Fabrication
+Quantity | 25
+Material | PLA
+Color | black
+Infill pct | 25
+Layer height mm | 0.2
+Due date | 2026-12-20
+
+[Machine]
+Machine | Bambu X1C
+Hourly rate | 12
+Build volume mm | 256,256,256
+Setup minutes | 8
+Available hours per day | 16
+Queue hours ahead | 6
+
+[Costs]
+Material price per kg | 22
+Labor hourly | 28
+Packaging each | 0.80
+Shipping each | 4.50
+Margin pct | 35
+Payment fee pct | 3
+Waste pct | 6
+Postprocess minutes each | 5
+Postprocess days | 1
+Shipping days | 3"></textarea>
+
+    <div class="controls">
+      <label class="field">
+        <span>Review profile</span>
+        <select id="profile"></select>
+      </label>
+      <label class="field">
+        <span>Load a sample</span>
+        <select id="samples"><option value="">Choose a sample job...</option></select>
+      </label>
+      <div class="buttons">
+        <button id="quoteBtn" class="primary">Quote this job</button>
+        <button id="clearBtn" class="ghost">Clear</button>
+      </div>
+    </div>
+
+    <div id="exportRow" class="exports hidden">
+      <span class="exports-label">Export</span>
+      <a class="dl" data-format="md" href="#">Markdown quote</a>
+      <a class="dl" data-format="json" href="#">JSON</a>
+      <a class="dl" data-format="findings_csv" href="#">Findings CSV</a>
+      <a class="dl" data-format="cost_csv" href="#">Cost CSV</a>
+      <a class="dl" data-format="ladder_csv" href="#">Price ladder CSV</a>
+      <a class="dl" data-format="card" href="#">Bench job card</a>
+      <button id="saveBtn" class="ghost small">Save quote</button>
+    </div>
+    <p id="status" class="status"></p>
+  </section>
+
+  <section class="panel resultpanel">
+    <div id="results" class="results">
+      <div class="empty">
+        <h2>No quote yet</h2>
+        <p>Load a model, paste the brief and press <strong>Quote this job</strong>.
+           You get a real print time from the geometry, a cost breakdown that uses your
+           rates, a lead time that knows about your queue, and the problems that would
+           cost you money.</p>
+        <ul class="empty-list">
+          <li>Print time from real cross sections of the model</li>
+          <li>Material in grams, machine time, labour, packaging and shipping</li>
+          <li>A price ladder that shows the volume break points</li>
+          <li>Lead time from machine hours, queue and transit</li>
+          <li>About 60 rules covering the model, the money and the date</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>Print Quote Forge 1.0 - local-first 3D print quoting</span>
+  <span class="dot"></span>
+  <span>Geometry, slicing and costing are computed here, no network calls</span>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
